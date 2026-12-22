@@ -2,6 +2,7 @@ import "$styles/index.css"
 import "$styles/syntax-highlighting.css"
 
 import components from "$components/**/*.{js,jsx,js.rb,css}"
+import { setUpBooking } from "./booking.js"
 
 const setUpPhrasebook = () => {
   const index = document.querySelector("[data-phrasebook-index]")
@@ -20,4 +21,7 @@ const setUpPhrasebook = () => {
   tabs.forEach((tab, position) => tab.addEventListener("click", () => show(position)))
 }
 
-document.addEventListener("DOMContentLoaded", setUpPhrasebook)
+document.addEventListener("DOMContentLoaded", () => {
+  setUpPhrasebook()
+  setUpBooking()
+})

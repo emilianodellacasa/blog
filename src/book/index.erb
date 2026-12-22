@@ -1,0 +1,56 @@
+---
+layout: booking
+title: Book a call
+description: Book a 30-minute video call with Emiliano Della Casa about Google Cloud, AWS, Rails or the Ruby community.
+---
+
+<div class="booking__intro">
+  <p>
+    Thirty minutes on video, to talk about moving workloads between AWS and Google Cloud,
+    running Rails in production, or the Ruby community and its conferences.
+  </p>
+  <p class="booking__hint">Pick a time, tell me what you'd like to discuss, and confirm from the email you'll receive.</p>
+</div>
+
+<noscript>
+  <p class="booking__message">The booking form needs JavaScript. You can also reach me on <a href="https://www.linkedin.com/in/emilianodellacasa/">LinkedIn</a>.</p>
+</noscript>
+
+<form class="booking__form" data-booking-form hidden>
+  <fieldset class="booking__step">
+    <legend class="booking__legend">Choose a day</legend>
+    <div class="booking__days" data-booking-days></div>
+  </fieldset>
+
+  <fieldset class="booking__step">
+    <legend class="booking__legend">Choose a time</legend>
+    <p class="booking__zone">Times are in your time zone, <span data-booking-zone></span>.</p>
+    <div class="booking__times" data-booking-times></div>
+  </fieldset>
+
+  <fieldset class="booking__step booking__details">
+    <legend class="booking__legend">About you</legend>
+    <label class="booking__field">
+      <span>Name</span>
+      <input type="text" name="name" autocomplete="name" maxlength="100" required>
+    </label>
+    <label class="booking__field">
+      <span>Email</span>
+      <input type="email" name="email" autocomplete="email" maxlength="254" required>
+    </label>
+    <label class="booking__field">
+      <span>What would you like to talk about?</span>
+      <textarea name="topic" rows="4" maxlength="1000" required></textarea>
+    </label>
+    <label class="booking__trap" aria-hidden="true">
+      <span>Leave this field empty</span>
+      <input type="text" name="website" tabindex="-1" autocomplete="off">
+    </label>
+  </fieldset>
+
+  <p class="booking__summary" data-booking-summary aria-live="polite">Choose a day and a time first.</p>
+  <button type="submit" class="booking__submit" data-booking-submit disabled>Request the call</button>
+  <p class="booking__privacy">I use your name and email only for this call. Unconfirmed requests are deleted after a day, everything else 30 days after the call.</p>
+</form>
+
+<div class="booking__message" data-booking-status role="status" hidden></div>
