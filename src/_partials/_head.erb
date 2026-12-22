@@ -1,0 +1,23 @@
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<% resource_title = strip_html(strip_newlines(title)) %>
+<% page_title = resource_title == "Index" ? "#{metadata.title}: #{metadata.tagline}" : "#{resource_title} | #{metadata.title}" %>
+<% description = page_description || metadata.description %>
+<title><%= page_title %></title>
+
+<meta name="description" content="<%= description %>" />
+<link rel="canonical" href="<%= url %>" />
+<link rel="alternate" type="application/feed+json" title="<%= metadata.title %>" href="<%= absolute_url "/feed.json" %>" />
+
+<meta property="og:title" content="<%= page_title %>" />
+<meta property="og:description" content="<%= description %>" />
+<meta property="og:url" content="<%= url %>" />
+<meta property="og:type" content="<%= page_type %>" />
+<meta property="og:site_name" content="<%= metadata.title %>" />
+
+<link rel="stylesheet" href="<%= asset_path :css %>" />
+<script src="<%= asset_path :js %>" defer></script>
+<% if Bridgetown.env.production? %>
+<script data-goatcounter="https://<%= metadata.goatcounter_code %>.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<% end %>
+<%= live_reload_dev_js %>

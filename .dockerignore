@@ -1,0 +1,7 @@
+.git
+.kamal
+node_modules
+output
+.bridgetown-cache
+.bridgetown-metadata
+tmp

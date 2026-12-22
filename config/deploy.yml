@@ -1,0 +1,31 @@
+service: blog
+image: main-project-493213/blog/blog
+
+servers:
+  web:
+    - contabilita.dellacasa.me
+
+proxy:
+  ssl: true
+  host: emiliano.dellacasa.me
+  app_port: 80
+  healthcheck:
+    path: /up
+  run:
+    # Shared with contabilita: port 443 on the other NIC belongs to the SDI mutual-TLS listener.
+    bind_ips:
+      - 10.198.0.3
+
+registry:
+  server: europe-west8-docker.pkg.dev
+  username: oauth2accesstoken
+  password:
+    - KAMAL_REGISTRY_PASSWORD
+
+builder:
+  arch: amd64
+
+ssh:
+  user: emiliano
+  keys:
+    - ~/.ssh/google_compute_engine

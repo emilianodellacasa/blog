@@ -1,0 +1,7 @@
+<footer>
+  <a href="<%= absolute_url "/feed.json" %>">Feed</a>
+  <% metadata.social.each do |network, url| %>
+    <% next if url.to_s.empty? %>
+    · <a href="<%= url %>" rel="me"><%= network.to_s.capitalize %></a>
+  <% end %>
+</footer>
