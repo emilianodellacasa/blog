@@ -1,0 +1,36 @@
+- year: 2026
+  event: DevFest Modena 2026
+  place: Modena, Italy
+  url: https://devfest.modena.it/en/2026/sessions/workshop-carlesso/
+  title: "Deploying modern Rails 8 applications to Google Cloud: from zero to AI"
+  format: Workshop with Riccardo Carlesso, Google Cloud
+- year: 2026
+  event: wroclove.rb 2026
+  place: Wrocław, Poland
+  url: https://www.rubyevents.org/talks/when-rest-is-not-enough-implementing-alternative-protocols-in-ruby-on-rails
+  title: "When REST is not enough: implementing alternative protocols in Ruby on Rails"
+  format: Talk, recorded
+- year: 2025
+  event: EuRuKo 2025
+  place: Viana do Castelo, Portugal
+  url: https://www.rubyevents.org/talks/grpc-on-ruby-on-rails-a-perfect-match
+  title: "gRPC on Ruby on Rails: a perfect match"
+  format: Talk, recorded
+- year: 2025
+  event: DevFest Modena 2025
+  place: Modena, Italy
+  url: https://devfest.modena.it/en/2025/sessions/serverless-hype-vs-reality--debunking-the-most-common-myths/
+  title: "Serverless, hype vs. reality: debunking the most common myths"
+  format: Talk
+- year: 2025
+  event: DevFest Modena 2025
+  place: Modena, Italy
+  url: https://devfest.modena.it/en/2025/sessions/workshop-rails-gemini-mcp-parla-con-il-tuo-db-crea-immagini-divertenti/
+  title: "Rails, Gemini and MCP: talk to your database, generate images"
+  format: Workshop
+- year: 2024
+  event: RubyDay 2024
+  place: Verona, Italy
+  url: https://www.rubyevents.org/talks/using-ruby-on-aws-s-lambda
+  title: "Using Ruby on AWS Lambda"
+  format: Talk, recorded

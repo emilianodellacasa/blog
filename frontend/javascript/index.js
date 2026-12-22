@@ -4,20 +4,20 @@ import "$styles/syntax-highlighting.css"
 import components from "$components/**/*.{js,jsx,js.rb,css}"
 
 const setUpPhrasebook = () => {
-  const book = document.querySelector("[data-phrasebook]")
-  const next = document.querySelector("[data-phrasebook-next]")
-  if (!book || !next) return
+  const index = document.querySelector("[data-phrasebook-index]")
+  if (!index) return
 
-  const entries = [...book.querySelectorAll("[data-entry]")]
+  const tabs = [...index.querySelectorAll("[data-phrasebook-tab]")]
+  const entries = [...document.querySelectorAll("[data-entry]")]
   if (entries.length < 2) return
 
-  let current = 0
-  next.hidden = false
-  next.addEventListener("click", () => {
-    entries[current].hidden = true
-    current = (current + 1) % entries.length
-    entries[current].hidden = false
-  })
+  const show = (chosen) => {
+    entries.forEach((entry, position) => { entry.hidden = position !== chosen })
+    tabs.forEach((tab, position) => tab.setAttribute("aria-pressed", String(position === chosen)))
+  }
+
+  index.hidden = false
+  tabs.forEach((tab, position) => tab.addEventListener("click", () => show(position)))
 }
 
 document.addEventListener("DOMContentLoaded", setUpPhrasebook)

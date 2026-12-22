@@ -2,24 +2,38 @@
 layout: default
 ---
 
-<section class="phrasebook" aria-label="A phrasebook entry from AWS to Google Cloud">
-  <div class="phrasebook__entries" data-phrasebook>
+<section class="phrasebook" aria-label="Phrasebook from AWS to Google Cloud">
+  <div class="phrasebook__index" role="group" aria-label="Choose an entry" data-phrasebook-index hidden>
     <% site.data.glossary.each_with_index do |entry, index| %>
-      <%= render "entry", entry: entry, first: index.zero? %>
+      <button type="button" class="phrasebook__tab" aria-controls="entry-<%= index %>" aria-pressed="<%= index.zero? %>" data-phrasebook-tab="<%= index %>"><%= entry["headword"] %></button>
     <% end %>
   </div>
-  <button type="button" class="phrasebook__next" data-phrasebook-next hidden>Show another entry</button>
+  <div class="phrasebook__book" data-phrasebook>
+    <% site.data.glossary.each_with_index do |entry, index| %>
+      <%= render "entry", entry: entry, index: index %>
+    <% end %>
+  </div>
 </section>
 
 <section class="intro">
   <p>
-    I'm an AWS Certified Solutions Architect – Professional learning Google Cloud in public.
+    I'm Emiliano, an AWS Certified Solutions Architect – Professional learning Google Cloud in public.
     I write down what translates cleanly from AWS, what only looks like it does,
     and what I learn running real workloads on Google Cloud.
   </p>
 </section>
 
-<section class="index" aria-labelledby="latest-posts">
-  <h2 id="latest-posts" class="index__title">Posts</h2>
-  <%= render "post_list", posts: collections.posts.resources %>
-</section>
+<div class="home-columns">
+  <section class="index" aria-labelledby="latest-posts">
+    <h2 id="latest-posts" class="section-title">Posts</h2>
+    <%= render "post_list", posts: collections.posts.resources %>
+  </section>
+
+  <aside class="stage" aria-labelledby="on-stage">
+    <h2 id="on-stage" class="section-title">On stage</h2>
+    <%= render "talk_list", talks: site.data.talks.first(3) %>
+    <p class="stage__more"><a href="<%= relative_url "/about/" %>#talks">All talks and workshops</a></p>
+    <h2 class="section-title section-title--sub">Organizing</h2>
+    <%= render "organizing" %>
+  </aside>
+</div>

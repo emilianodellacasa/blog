@@ -1,0 +1,8 @@
+<ol class="talks">
+  <% talks.each do |talk| %>
+    <li class="talks__item">
+      <a class="talks__title" href="<%= talk["url"] %>"><%= talk["title"] %></a>
+      <p class="talks__meta"><strong><%= talk["event"] %></strong>, <%= talk["place"] %>. <%= talk["format"] %>.</p>
+    </li>
+  <% end %>
+</ol>

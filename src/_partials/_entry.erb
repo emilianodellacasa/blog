@@ -1,12 +1,12 @@
-<article class="entry" data-entry <%= "hidden" unless first %>>
-  <h2 class="entry__headword"><%= entry["headword"] %></h2>
+<article class="entry" id="entry-<%= index %>" data-entry <%= "hidden" unless index.zero? %> aria-labelledby="entry-<%= index %>-headword">
+  <h2 class="entry__headword" id="entry-<%= index %>-headword"><%= entry["headword"] %></h2>
   <dl class="entry__senses">
     <div class="entry__sense entry__sense--aws">
-      <dt>AWS</dt>
+      <dt>In AWS</dt>
       <dd><%= entry["aws"] %></dd>
     </div>
     <div class="entry__sense entry__sense--google">
-      <dt>Google Cloud<span class="entry__term"><%= entry["google_term"] %></span></dt>
+      <dt>In Google Cloud, <span class="entry__term"><%= entry["google_term"] %></span></dt>
       <dd><%= entry["google_cloud"] %></dd>
     </div>
   </dl>

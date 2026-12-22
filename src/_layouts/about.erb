@@ -1,0 +1,25 @@
+---
+layout: default
+---
+
+<article class="about">
+  <h1 class="page__title"><%= data.title %></h1>
+  <div class="prose about__intro">
+    <%= yield %>
+  </div>
+
+  <section class="about__section" aria-labelledby="organizing">
+    <h2 id="organizing" class="section-title">Conferences I organize</h2>
+    <%= render "organizing" %>
+  </section>
+
+  <section class="about__section" aria-labelledby="talks">
+    <h2 id="talks" class="section-title">Talks and workshops</h2>
+    <% site.data.talks.group_by { |talk| talk["year"] }.each do |year, talks| %>
+      <div class="timeline__year">
+        <h3 class="timeline__label"><%= year %></h3>
+        <%= render "talk_list", talks: talks %>
+      </div>
+    <% end %>
+  </section>
+</article>

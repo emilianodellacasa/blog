@@ -1,0 +1,10 @@
+- name: EuRuKo 2027
+  place: Modena, Italy
+  url: https://2027.euruko.org
+  role: Organizing team
+  description: The European Ruby conference comes to my home town. I'm part of the team bringing it here.
+- name: Rubycon
+  place: Rimini, Italy
+  url: https://rubycon.it
+  role: Co-organizer
+  description: A one-day Ruby conference by the sea, with speakers chosen for what they know.

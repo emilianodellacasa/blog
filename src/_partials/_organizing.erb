@@ -1,0 +1,10 @@
+<ul class="organizing">
+  <% site.data.organizing.each do |conference| %>
+    <li class="organizing__item">
+      <p class="organizing__role"><%= conference["role"] %></p>
+      <a class="organizing__name" href="<%= conference["url"] %>"><%= conference["name"] %></a>
+      <p class="organizing__place"><%= conference["place"] %></p>
+      <p class="organizing__description"><%= conference["description"] %></p>
+    </li>
+  <% end %>
+</ul>
