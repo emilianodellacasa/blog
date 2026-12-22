@@ -1,0 +1,17 @@
+<% if posts.empty? %>
+  <p class="post-list__empty">The first post, on Google Cloud networking for AWS architects, is coming in January.</p>
+<% else %>
+  <ol class="post-list" reversed>
+    <% posts.sort_by(&:date).reverse.each do |post| %>
+      <li class="post-list__item">
+        <time class="post-list__date" datetime="<%= post.date.iso8601 %>"><%= post.date.strftime("%b %-d, %Y") %></time>
+        <div class="post-list__body">
+          <a class="post-list__title" href="<%= post.relative_url %>"><%= post.data.title %></a>
+          <% if post.data.description %>
+            <p class="post-list__description"><%= post.data.description %></p>
+          <% end %>
+        </div>
+      </li>
+    <% end %>
+  </ol>
+<% end %>

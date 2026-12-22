@@ -1,13 +1,7 @@
 ---
 layout: page
 title: Posts
+description: Everything written so far on Google Cloud for AWS architects.
 ---
 
-<ul>
-  <% collections.posts.resources.sort_by(&:date).reverse.each do |post| %>
-    <li>
-      <a href="<%= post.relative_url %>"><%= post.data.title %></a>
-      <small><%= post.date.strftime("%B %-d, %Y") %></small>
-    </li>
-  <% end %>
-</ul>
+<%= render "post_list", posts: collections.posts.resources %>

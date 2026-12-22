@@ -2,6 +2,18 @@
 layout: default
 ---
 
-<h1><%= data.title %></h1>
-
-<%= yield %>
+<article class="post">
+  <header class="post__header">
+    <h1 class="post__title"><%= data.title %></h1>
+    <time class="post__date" datetime="<%= resource.date.iso8601 %>"><%= resource.date.strftime("%B %-d, %Y") %></time>
+    <% if data.description %>
+      <p class="post__lede"><%= data.description %></p>
+    <% end %>
+  </header>
+  <div class="prose">
+    <%= yield %>
+  </div>
+  <footer class="post__footer">
+    <a href="<%= relative_url "/posts/" %>">All posts</a>
+  </footer>
+</article>

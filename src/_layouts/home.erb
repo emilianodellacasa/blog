@@ -1,0 +1,25 @@
+---
+layout: default
+---
+
+<section class="phrasebook" aria-label="A phrasebook entry from AWS to Google Cloud">
+  <div class="phrasebook__entries" data-phrasebook>
+    <% site.data.glossary.each_with_index do |entry, index| %>
+      <%= render "entry", entry: entry, first: index.zero? %>
+    <% end %>
+  </div>
+  <button type="button" class="phrasebook__next" data-phrasebook-next hidden>Show another entry</button>
+</section>
+
+<section class="intro">
+  <p>
+    I'm an AWS Certified Solutions Architect – Professional learning Google Cloud in public.
+    I write down what translates cleanly from AWS, what only looks like it does,
+    and what I learn running real workloads on Google Cloud.
+  </p>
+</section>
+
+<section class="index" aria-labelledby="latest-posts">
+  <h2 id="latest-posts" class="index__title">Posts</h2>
+  <%= render "post_list", posts: collections.posts.resources %>
+</section>

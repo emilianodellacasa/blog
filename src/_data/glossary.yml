@@ -1,0 +1,23 @@
+- headword: VPC
+  google_term: VPC network
+  verdict: Same word, different idea
+  aws: A regional network. Each subnet lives in a single Availability Zone.
+  google_cloud: A global network. Subnets are regional and span every zone in their region.
+
+- headword: Account
+  google_term: Project
+  verdict: Close translation, different boundaries
+  aws: The boundary for resources, permissions and billing.
+  google_cloud: A container for resources and permissions. Billing comes from a separate billing account, and policies are inherited from folders and the organization.
+
+- headword: Service control policy
+  google_term: Organization Policy
+  verdict: Looks like a translation, isn't one
+  aws: Caps the permissions IAM can grant inside an account.
+  google_cloud: Constrains how resources may be configured, such as which regions are allowed. The closer match for capping permissions is an IAM deny policy.
+
+- headword: Security group
+  google_term: VPC firewall rules
+  verdict: Close translation, different attachment
+  aws: Stateful rules attached to network interfaces.
+  google_cloud: Stateful rules defined on the network and applied to instances by network tag or service account.

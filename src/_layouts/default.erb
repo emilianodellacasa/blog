@@ -3,7 +3,7 @@
   <head>
     <%= render "head", metadata: site.metadata, title: data.title, url: resource.absolute_url, page_description: data.description, page_type: (resource.collection.label == "posts" ? "article" : "website") %>
   </head>
-  <body class="<%= data.layout %> <%= data.page_class %>">
+  <body>
     <%= render Shared::Navbar.new(metadata: site.metadata, resource: resource) %>
 
     <main>

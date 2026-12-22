@@ -2,6 +2,9 @@
 layout: default
 ---
 
-<h1><%= data.title %></h1>
-
-<%= yield %>
+<article class="page">
+  <h1 class="page__title"><%= data.title %></h1>
+  <div class="prose">
+    <%= yield %>
+  </div>
+</article>

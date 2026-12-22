@@ -1,7 +1,9 @@
-<footer>
-  <a href="<%= absolute_url "/feed.json" %>">Feed</a>
-  <% metadata.social.each do |network, url| %>
-    <% next if url.to_s.empty? %>
-    · <a href="<%= url %>" rel="me"><%= network.to_s.capitalize %></a>
-  <% end %>
+<footer class="colophon">
+  <p class="colophon__tagline"><%= metadata.tagline %></p>
+  <ul class="colophon__links">
+    <% metadata.social.each do |profile| %>
+      <li><a href="<%= profile["url"] %>" rel="me"><%= profile["label"] %></a></li>
+    <% end %>
+    <li><a href="<%= absolute_url "/feed.json" %>">JSON Feed</a></li>
+  </ul>
 </footer>

@@ -15,6 +15,9 @@
 <meta property="og:type" content="<%= page_type %>" />
 <meta property="og:site_name" content="<%= metadata.title %>" />
 
+<link rel="icon" href="<%= relative_url "/images/favicon.svg" %>" type="image/svg+xml" />
+<meta name="theme-color" content="#F4F5F7" />
+
 <link rel="stylesheet" href="<%= asset_path :css %>" />
 <script src="<%= asset_path :js %>" defer></script>
 <% if Bridgetown.env.production? %>
