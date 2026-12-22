@@ -44,5 +44,5 @@ gem "falcon"
 # gem "nokolexbor", "~> 0.6"
 
 group :development do
-  gem "kamal", require: false
+  gem "kamal", "2.11.0", require: false
 end
