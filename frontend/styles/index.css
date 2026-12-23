@@ -946,6 +946,11 @@ main {
   overflow: hidden;
 }
 
+.booking__captcha {
+  min-height: 65px;
+  margin-bottom: 1rem;
+}
+
 .booking__summary {
   margin: 0 0 1rem;
   font-style: italic;

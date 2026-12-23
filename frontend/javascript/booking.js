@@ -36,6 +36,19 @@ const press = (container, chosen) => {
 const errorText = (errors) =>
   Object.values(errors || {}).flat().join(" ") || "Something went wrong. Try again in a minute."
 
+const TURNSTILE_SCRIPT = "https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit"
+
+const loadTurnstile = () =>
+  new Promise((resolve, reject) => {
+    if (window.turnstile) return resolve(window.turnstile)
+    const script = document.createElement("script")
+    script.src = TURNSTILE_SCRIPT
+    script.async = true
+    script.onload = () => resolve(window.turnstile)
+    script.onerror = reject
+    document.head.append(script)
+  })
+
 const setUpBookingForm = async (root, api) => {
   const form = root.querySelector("[data-booking-form]")
   const status = root.querySelector("[data-booking-status]")
@@ -47,7 +60,20 @@ const setUpBookingForm = async (root, api) => {
   const submit = form.querySelector("[data-booking-submit]")
   form.querySelector("[data-booking-zone]").textContent = Intl.DateTimeFormat().resolvedOptions().timeZone
 
+  const captcha = form.querySelector("[data-booking-captcha]")
   let chosenSlot = null
+  let captchaToken = null
+  let captchaWidget = null
+
+  const refreshSubmit = () => {
+    submit.disabled = !(chosenSlot && captchaToken)
+  }
+
+  const resetCaptcha = () => {
+    captchaToken = null
+    if (captchaWidget !== null) window.turnstile.reset(captchaWidget)
+    refreshSubmit()
+  }
 
   let slots
   try {
@@ -75,7 +101,7 @@ const setUpBookingForm = async (root, api) => {
     chosenSlot = slot
     press(times, element)
     summary.textContent = `You're requesting ${fullFormat.format(slot.date)}.`
-    submit.disabled = false
+    refreshSubmit()
   }
 
   const chooseDay = (key, element) => {
@@ -86,7 +112,7 @@ const setUpBookingForm = async (root, api) => {
       return option
     }))
     chosenSlot = null
-    submit.disabled = true
+    refreshSubmit()
     summary.textContent = "Now choose a time."
   }
 
@@ -97,12 +123,26 @@ const setUpBookingForm = async (root, api) => {
   }))
   form.hidden = false
 
+  try {
+    const turnstile = await loadTurnstile()
+    captchaWidget = turnstile.render(captcha, {
+      sitekey: captcha.dataset.sitekey,
+      action: "booking",
+      callback: (token) => { captchaToken = token; refreshSubmit() },
+      "expired-callback": resetCaptcha,
+      "error-callback": () => { captchaToken = null; refreshSubmit() }
+    })
+  } catch {
+    showStatus(status, "The anti-spam check can't load. Disable content blockers for this page or try again later.", "error")
+  }
+
   form.addEventListener("submit", async (event) => {
     event.preventDefault()
-    if (!chosenSlot) return
+    if (!chosenSlot || !captchaToken) return
 
     const body = new URLSearchParams(new FormData(form))
     body.set("start_at", chosenSlot.iso)
+    body.set("cf-turnstile-response", captchaToken)
     submit.disabled = true
     submit.textContent = "Sending…"
 
@@ -118,8 +158,8 @@ const setUpBookingForm = async (root, api) => {
     } catch {
       showStatus(status, "The request didn't go through. Check your connection and try again.", "error")
     }
-    submit.disabled = false
     submit.textContent = "Request the call"
+    resetCaptcha()
   })
 }
 

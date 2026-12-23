@@ -48,9 +48,10 @@ description: Book a 30-minute video call with Emiliano Della Casa about Google C
     </label>
   </fieldset>
 
+  <div class="booking__captcha" data-booking-captcha data-sitekey="<%= site.metadata.turnstile_site_key %>"></div>
   <p class="booking__summary" data-booking-summary aria-live="polite">Choose a day and a time first.</p>
   <button type="submit" class="booking__submit" data-booking-submit disabled>Request the call</button>
-  <p class="booking__privacy">I use your name and email only for this call. Unconfirmed requests are deleted after a day, everything else 30 days after the call.</p>
+  <p class="booking__privacy">I use your name and email only for this call. Unconfirmed requests are deleted after a day, everything else 30 days after the call. The form uses Cloudflare Turnstile to keep spam out.</p>
 </form>
 
 <div class="booking__message" data-booking-status role="status" hidden></div>

@@ -14,3 +14,4 @@ social:
   - label: Bluesky
     url: https://bsky.app/profile/dellacasa.me
 booking_api: https://contabilita.dellacasa.me/booking
+turnstile_site_key: 0x4AAAAAAG9tfHySjompSCd-
